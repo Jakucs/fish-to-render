@@ -1,0 +1,107 @@
+<nav class="navbar bg-body-tertiary px-2">
+  <div class="container-fluid d-flex align-items-center justify-content-between flex-nowrap">
+    
+    <!-- Bal oldal: logó -->
+    <a class="navbar-brand flex-shrink-0" (click)="refreshProducts()" style="cursor: pointer;">
+      <img src="images/fishdrobe5.png" alt="FishDrobe Logo" style="height: 35px; width: auto;">
+    </a>
+
+
+
+    <!-- Jobb oldal: gombok -->
+    <div class="d-flex align-items-center gap-2 flex-shrink-1 flex-nowrap">
+      <button class="btn btn-dark btn-sm text-nowrap" (click)="goToAdUpload()">Hirdetés feladás</button>
+      <button *ngIf="!isLoggedIn" class="btn btn-dark btn-sm text-nowrap" (click)="goToLogin()">Belépés</button>
+
+
+    <!-- Ha be van jelentkezve -->
+    <div *ngIf="isLoggedIn" class="dropdown ms-auto">
+      <button
+        class="btn btn-dark btn-sm text-nowrap dropdown-toggle"
+        type="button"
+        id="profileDropdown"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        Profilom
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+        <li>
+          <a class="dropdown-item" (click)="goToMyAds()">Hirdetéseim</a>
+        </li>
+        <li>
+          <a class="dropdown-item" (click)="goToFavourites()">Kedvencek</a>
+        </li>
+        <li>
+          <a class="dropdown-item" (click)="goToSettings()">Beállítások</a>
+        </li>
+        <!--ezt hogykéne?
+        <li>
+          <button type="button" class="btn position-relative dropdown-toggle m-lg-3" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-search"></i>
+          </button>
+            <div class="search-container dropdown-menu">
+            <input type="text" class="form-control search-input" placeholder="Keresés...">
+      </div>
+        </li>
+          -->
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <a class="dropdown-item text-danger" (click)="goToLogout()">Kijelentkezés</a>
+        </li>
+      </ul>
+    </div>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    </div>
+  </div>
+</nav>
+
+
+<app-loading-bar></app-loading-bar>
+<router-outlet></router-outlet>
+
+
+
+
+
+<!--
+<div *ngIf="isLoggedIn" class="dropdown ms-auto" data-bs-auto-close="outside">
+  <button
+    class="btn btn-dark btn-sm text-nowrap dropdown-toggle"
+    type="button"
+    id="profileDropdown"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+  >
+    Profilom
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end p-2" aria-labelledby="profileDropdown">
+    <li><a class="dropdown-item" (click)="goToMyAds()">Hirdetéseim</a></li>
+    <li><a class="dropdown-item" (click)="goToProfile()">Saját profil</a></li>
+    <li><a class="dropdown-item" (click)="goToSettings()">Beállítások</a></li>
+
+    <li><hr class="dropdown-divider"></li>
+
+      Keresőmező
+    <li class="px-2">
+      <input
+        type="text"
+        class="form-control form-control-sm"
+        placeholder="Keresés..."
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch(searchTerm)"
+      />
+    </li>
+
+    <li><hr class="dropdown-divider"></li>
+
+    <li>
+      <a class="dropdown-item text-danger" (click)="goToLogout()">Kijelentkezés</a>
+    </li>
+  </ul>
+</div>
+
+-->

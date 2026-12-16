@@ -1,0 +1,26 @@
+/* Alapértelmezett card és kép */
+.product-card {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.product-image {
+  object-fit: contain !important;
+  background-color: #f8f9fa; /* világos háttér */
+  max-height: 450px;
+}
+
+
+/* Kép nagyobb asztali nézetben */
+@media (min-width: 992px) {
+  .product-image {
+    height: 450px;
+  }
+}
+
+/* Nagy monitoron még magasabb */
+@media (min-width: 1400px) {
+  .product-image {
+    height: 500px;
+  }
+}

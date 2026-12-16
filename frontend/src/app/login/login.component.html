@@ -1,0 +1,53 @@
+<div class="wrapper fadeInDown">
+  <div id="formContent">
+    <!-- Tabs Titles -->
+
+    <!-- Icon -->
+    <div class="fadeIn first">
+      <img src="images/fishdrobe5.png" id="icon" alt="User Icon" />
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <!-- Backend hibaüzenet -->
+      <div *ngIf="showErrorCard" class="error-message fadeIn">
+        {{ errorMessageFromBackend }}
+      </div>
+
+      <input
+        type="text"
+        id="login"
+        formControlName="login"
+        class="fadeIn second"
+        placeholder="Felhasználónév vagy email">
+
+      <input
+        type="password"
+        id="password"
+        formControlName="password"
+        class="fadeIn third"
+        placeholder="Jelszó">
+
+      <input
+        type="submit"
+        class="fadeIn fourth"
+        value="Belépés">
+
+    </form>
+
+
+<div class="text-center fadeIn fifth underlineHover">
+  <a href="/register" style="text-decoration: none; color: inherit;">
+    Nincs még fiókod? 
+    <span style="color: #91bbfa;">Regisztrálj</span>
+  </a>
+</div>
+
+    <!-- Remind Passowrd -->
+    <div id="formFooter">
+      <a class="underlineHover" href="/change-password" (click)="goToChangePassword()">Elfelejtetted a jelszavad?</a>
+    </div>
+
+  </div>
+</div>

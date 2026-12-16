@@ -1,0 +1,20 @@
+<div class="container text-center mt-5">
+  <h2 class="text-success mb-4">Sikeresen feladtad a hirdetésed!</h2>
+  <p class="text-muted">A hirdetésed mostantól elérhető a rendszerben.</p>
+
+  <div *ngIf="urls.length > 0" class="mt-4">
+    <h5 class="fw-semibold mb-3">📷 Feltöltött képek:</h5>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <img 
+        *ngFor="let url of urls" 
+        [src]="url" 
+        class="img-thumbnail shadow-sm" 
+        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;"
+        alt="feltöltött kép"
+      >
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-4" (click)="goToMyAds()">
+    Megnézem a hirdetéseimet
+  </button>

@@ -1,0 +1,148 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-body {
+  flex-grow: 1;
+  padding: 0.25rem 0.5rem;
+}
+
+/*.tight-card-text {
+  margin: 0;
+  padding: 0;
+  line-height: 1.1;
+  font-size: 0.875rem;
+}
+
+.tight-list-item {
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  line-height: 1.1;
+  font-size: 0.875rem;
+}  */
+
+
+.card-body h5,
+.card-body p {
+  margin: 0; /* szinte teljesen eltünteti a vertikális margót */
+}
+
+.card-text {
+  display: -webkit-box;       /* old WebKit browsers */
+  display: box;               /* standard property for fallback */
+  -webkit-box-orient: vertical;
+  box-orient: vertical;       /* standard property */
+  -webkit-line-clamp: 3;      /* WebKit-specific */
+  line-clamp: 3;              /* standard property */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: auto;
+  line-height: 1.2;           /* optional, controls spacing */
+}
+
+
+
+.list-group {
+  margin-top: 0;       /* alapból lehet 0.5rem */
+  padding-top: 0;
+}
+.list-group-item {
+  padding: 0.15rem 0.5rem;
+}
+
+.clickable-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickable-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+.clickable-card:active {
+  transform: translateY(0);
+  box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.1);
+}
+
+.list-group-item {
+  padding: 0.4rem 0.75rem;
+}
+.bi-geo-alt-fill {
+  font-size: 0.9rem;
+}
+
+.inverted {
+  filter: invert(1);
+}
+
+
+
+
+.scroll-container {
+  background-color: #f0f0f0; /* világos szürke */
+  border-radius: 0.5rem;     /* lekerekített sarkok */
+  padding: 0.5rem;           /* opcionális belső tér */
+}
+
+
+
+.category-carousel {
+  background-color: #f1f3f5; /* szürke háttér */
+  border-radius: 0.5rem;
+  padding: 0.75rem 0; /* függőleges belső margó */
+  overflow-x: auto; /* EZ A LÉNYEG */
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  white-space: nowrap; /* egymás mellett maradjanak */
+}
+
+.category-carousel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.category-inner {
+  display: flex;
+  overflow-x: auto;
+  gap: 0; /* a border miatt nem kell gap */
+  padding: 0 0.5rem;
+}
+
+.category-item {
+  padding: 0.25rem 0.75rem;   /* kisebb padding a kompaktabb megjelenéshez */
+  background-color: #f0f0f0;
+  border-radius: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-right: 1px solid #ccc;
+  font-size: 0.8rem;          /* kisebb betűméret */
+}
+
+.category-item:last-child {
+  border-right: none; /* utolsó elemnél nincs vonal */
+}
+
+.category-item:hover {
+  background-color: #e0e0e0;  /* kicsit sötétebb hover effekt */
+}
+
+
+.category-carousel .d-flex {
+  scroll-behavior: smooth;
+}
+
+.category-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-carousel::-webkit-scrollbar-thumb {
+  background-color: #0d6efd;
+  border-radius: 10px;
+}
+
+.category-carousel button {
+  white-space: nowrap;
+}

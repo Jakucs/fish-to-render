@@ -1,0 +1,61 @@
+@if (userapi.isUserActive()) {
+
+<div class="container mt-4">
+  @if(adList && adList.length > 0) {
+    <div class="list-group">
+      @for(adItem of adList; track adItem.id) {
+        <div class="list-group-item d-flex align-items-center justify-content-between mb-2 p-2 shadow-sm"   [routerLink]="['/product', adItem.id]"
+  style="cursor: pointer;">
+          
+          <!-- Bal kép -->
+          <div class="me-3 flex-shrink-0">
+            @if(adItem.imagesArray?.length > 0) {
+              <img [src]="adItem.imagesArray[0]" alt="{{ adItem.name }}" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+            } @else {
+              <div class="bg-light text-muted d-flex align-items-center justify-content-center" style="width:80px; height:80px; font-size:12px;">
+                Nincs kép
+              </div>
+            }
+          </div>
+
+          <!-- Középső rész: cím, leírás, ár -->
+          <div class="flex-grow-1 me-3" style="min-width: 0;">
+            <h6 class="mb-1 text-truncate" title="{{ adItem.name }}">{{ adItem.name }}</h6>
+            <p class="mb-1 text-muted small text-truncate" title="{{ adItem.description }}">{{ adItem.description }}</p>
+            <span class="fw-semibold">{{ adItem.price }} Ft</span>
+          </div>
+
+
+          <!-- Jobb oldali 3 pötty -->
+          <div class="ms-3 dropdown" (click)="$event.stopPropagation()">
+            <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              &#x22EE; <!-- függőleges három pont -->
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" [routerLink]="['/product', adItem.id]">Megtekintés</a></li>
+                <li><a class="dropdown-item" type="button" (click)="goToModifyProduct(adItem.id)">Szerkesztés</a></li>
+
+                <li>
+                  <a class="dropdown-item" [routerLink]="['/delete-product', adItem.id]">Törlés</a>
+                </li>
+
+            </ul>
+          </div>
+
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="d-flex flex-column align-items-center mt-5">
+      <div class="text-center text-muted mb-3" style="font-size:18px;">
+        Nem adtál még fel hirdetést.
+      </div>
+      <button class="btn btn-dark" (click)="goToAdupload()">Hirdetés feladás</button>
+    </div>
+  }
+</div>
+
+
+} @else {
+    <app-inactive-guard errorMessage="A fiókod inaktív, nem tekintheted meg a hirdetéseidet."></app-inactive-guard>
+}

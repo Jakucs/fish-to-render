@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <h4 class="mb-3">Képek módosítása</h4>
+
+  <div *ngIf="(images?.length ?? 0) > 0" class="d-flex flex-wrap gap-2">
+
+
+
+    <div *ngFor="let img of images; let i = index" class="position-relative">
+      <img
+        [src]="img"
+        alt="Termékkép"
+        class="rounded border"
+        style="width: 120px; height: 120px; object-fit: cover;"
+      />
+
+      <!-- Törlés gomb -->
+      <button
+        class="btn btn-sm btn-danger position-absolute top-0 end-0"
+        (click)="deleteImage(i, img)"
+      >
+        ❌
+      </button>
+    </div>
+  </div>
+
+  <!-- Új kép feltöltése -->
+  <app-pics-upload
+  [existingImagesCount]="images?.length ?? 0"
+  (uploadComplete)="onUploadComplete($event)">
+</app-pics-upload>
+
+  <button class="btn btn-secondary mt-3" (click)="saveImages()">Képek mentése</button>
+</div>
