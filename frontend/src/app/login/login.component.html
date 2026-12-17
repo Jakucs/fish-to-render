@@ -11,7 +11,7 @@
     <form [formGroup]="loginForm" (ngSubmit)="login()">
 
       <!-- Backend hibaüzenet -->
-      <div *ngIf="showErrorCard" class="error-message fadeIn">
+      <div *ngIf="showErrorCard && errorMessageFromBackend" class="error-message fadeIn" role="alert" aria-live="assertive">
         {{ errorMessageFromBackend }}
       </div>
 
