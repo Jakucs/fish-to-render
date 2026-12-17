@@ -103,10 +103,37 @@ class AuthController extends ResponseController
             }
     }
 
+    public function changePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
+        ], [
+            'current_password.required' => 'Add meg a jelenlegi jelszavadat.',
+            'password.required' => 'Add meg az új jelszót.',
+            'password.min' => 'Az új jelszó legalább 8 karakter legyen.',
+            'password.confirmed' => 'A két új jelszó nem egyezik.',
+            'password.different' => 'Az új jelszó különbözzön a jelenlegitől.',
+        ]);
 
+        $user = $request->user();
 
+        if (!Hash::check($request->input('current_password'), $user->password)) {
+            return response()->json([
+                'message' => 'A jelenlegi jelszó nem megfelelő.',
+                'errors' => [
+                    'current_password' => ['A jelenlegi jelszó nem megfelelő.'],
+                ],
+            ], 422);
+        }
 
+        $user->password = Hash::make($request->input('password'));
+        $user->save();
 
+        return response()->json([
+            'message' => 'A jelszavad sikeresen megváltozott.',
+        ]);
+    }
 
     public function logout() {
         $user = auth("sanctum")->user();
