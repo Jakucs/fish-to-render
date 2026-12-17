@@ -20,6 +20,8 @@ Route::middleware(['auth:sanctum', CheckIfActive::class])->group(function () {
         return $request->user();
     });
 
+    Route::put('/change-password', [AuthController::class, 'changePassword']);
+
     // Hirdetések végpontja
     //Route::get('ads', [AdController::class, 'getAds']);
     //Route::put('updateAd/{id}', [AdController::class, 'modifyAd']);
