@@ -16,8 +16,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-
-    constructor(
+  constructor(
     private builder: FormBuilder,
     private router: Router,
     private authapi: AuthapiService
@@ -25,10 +24,10 @@ export class LoginComponent {
 
   loggedIn = false;
   errorMessageFromBackend: string | null = null;
-  loginForm !: FormGroup;
-  showErrorCard: boolean = false;
+  loginForm!: FormGroup;
+  showErrorCard = false;
 
-  ngOnInit(){
+  ngOnInit(): void {
     this.loginForm = this.builder.group({
       login: new FormControl(''),
       password: new FormControl('')
@@ -36,14 +35,14 @@ export class LoginComponent {
     this.loggedIn = this.authapi.isLoggedIn();
   }
 
-  login() {
+  login(): void {
     this.errorMessageFromBackend = null;
     this.showErrorCard = false;
 
     this.authapi.login(this.loginForm.value).subscribe({
       next: (res: any) => {
-        if (!res.data || !res.data.token) {
-          this.errorMessageFromBackend = 'Az azonosítás sikertelen. Nincs érvényes token!';
+        if (!res?.data?.token) {
+          this.errorMessageFromBackend = 'Az azonosítás nem sikerült. Ellenőrizd a belépési adatokat, majd próbáld újra.';
           this.showErrorCard = true;
           return;
         }
@@ -58,50 +57,60 @@ export class LoginComponent {
 
         this.loggedIn = true;
         this.loginForm.reset();
-        
+
         if (role === 1 || role === 2) {
-          this.router.navigate(['adminpage']).then(() => window.location.reload());
+          void this.router.navigate(['adminpage']).then(() => window.location.reload());
         } else {
-          this.router.navigate(['myads']).then(() => window.location.reload());
+          void this.router.navigate(['myads']).then(() => window.location.reload());
         }
       },
-        error: (error: HttpErrorResponse) => {
-  console.log("Belépési hiba (raw):", error);
+      error: (error: HttpErrorResponse) => {
+        console.error('Belépési hiba:', error);
 
-  let msg = 'Azonosítási hiba.';
+        let message: string;
+        if (error.status === 0) {
+          message = 'Nem sikerült kapcsolódni a szerverhez. Ellenőrizd az internetkapcsolatot, majd próbáld újra.';
+        } else if (error.status >= 500) {
+          message = 'Szerverhiba történt a belépés közben. Próbáld meg később újra.';
+        } else {
+          let body: any = error.error;
+          if (typeof body === 'string') {
+            try {
+              body = JSON.parse(body);
+            } catch {
+              body = null;
+            }
+          }
 
-  if (error.error) {
-    try {
-      const body = (typeof error.error === 'string') ? JSON.parse(error.error) : error.error;
-
-      if (body && typeof body === 'object') {
-        // Ha van errorMessage elsőbbséget élvez
-        if (body.errorMessage) {
-          msg = body.errorMessage;
-        } else if (body.message) {
-          msg = body.message;
+          if (Array.isArray(body?.errors)) {
+            message = body.errors.filter((item: unknown) => typeof item === 'string').join('\n');
+          } else if (body?.errors && typeof body.errors === 'object') {
+            message = Object.values(body.errors)
+              .flatMap((item: any) => Array.isArray(item) ? item : [item])
+              .filter((item: unknown) => typeof item === 'string')
+              .join('\n');
+          } else if (typeof body?.errorMessage === 'string' && body.errorMessage.trim()) {
+            message = body.errorMessage;
+          } else if (typeof body?.message === 'string' && body.message.trim()) {
+            message = body.message;
+          } else if (error.status === 401) {
+            message = 'Hibás felhasználónév/e-mail-cím vagy jelszó.';
+          } else {
+            message = `Nem sikerült belépni (hiba: ${error.status}). Próbáld újra.`;
+          }
         }
+
+        this.errorMessageFromBackend = message;
+        this.showErrorCard = true;
       }
-    } catch (e) {
-      if (typeof error.error === 'string' && error.error.trim()) {
-        msg = error.error;
-      }
-    }
+    });
   }
 
-  this.errorMessageFromBackend = msg;
-  this.showErrorCard = true;
-}
-
-  });
+  navigateToRegister(): void {
+    void this.router.navigate(['register']);
   }
 
-
-    navigateToRegister(){
-    this.router.navigate(['register' ]); //navigálás a regisztrációs oldalra
-  }
-
-    ngAfterViewInit() {
+  ngAfterViewInit(): void {
     const inputs = document.querySelectorAll('input');
     inputs.forEach(input => {
       input.addEventListener('focus', () => {
@@ -110,9 +119,7 @@ export class LoginComponent {
     });
   }
 
-  goToChangePassword(){
-    this.router.navigate(['change-password']);
+  goToChangePassword(): void {
+    void this.router.navigate(['change-password']);
   }
-
-
 }
