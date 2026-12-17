@@ -10,6 +10,13 @@
     <!-- Register Form -->
 <form [formGroup]="registerForm" (ngSubmit)="register()">
 
+      <div *ngIf="showErrorCard && errorMessageFromBackend"
+           class="registration-error"
+           role="alert"
+           aria-live="assertive">
+        {{ errorMessageFromBackend }}
+      </div>
+
        <!-- Felhasználónév -->
        <input type="text"
               formControlName="username"

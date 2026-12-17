@@ -267,3 +267,15 @@ input[type=text]:placeholder {
 .fadeIn.fourth {
   margin-bottom: 30px;
 }
+
+.registration-error {
+  margin: 12px 20px;
+  padding: 12px 14px;
+  border: 1px solid #ffb3b3;
+  border-radius: 6px;
+  background-color: #ffe6e6;
+  color: #8a0000;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

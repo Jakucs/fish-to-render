@@ -48,55 +48,68 @@ export class RegisterComponent {
     return pass === confirm ? null : { notMatching: true };
   };
 
-        // --- Regisztrációs logika ---
-      register() {
-        if (this.registerForm.invalid) {
-          this.registerForm.markAllAsTouched();
+  register(): void {
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    this.errorMessageFromBackend = null;
+    this.showErrorCard = false;
+
+    this.authapi.register(this.registerForm.value).subscribe({
+      next: (response: any) => {
+        if (response?.success) {
+          const email = this.registerForm.value.email;
+          this.authapi.setEmail(email);
+          void this.router.navigate(['successfulregister']);
           return;
         }
 
-        this.authapi.register(this.registerForm.value).subscribe({
-          next: (response: any) => {
-            if (response.success) {
-              console.log("Sikerült a regisztráció! " + response.message);
-              const email = this.registerForm.value.email;
-              this.authapi.setEmail(email);
-              this.router.navigate(['successfulregister']);
-            }
-          },
-          error: (error: HttpErrorResponse) => {
-        console.log('❌ Regisztrációs hiba:', error);
-
+        this.errorMessageFromBackend =
+          typeof response?.message === 'string' && response.message.trim()
+            ? response.message
+            : 'Nem sikerült a regisztráció. Próbáld meg újra.';
         this.showErrorCard = true;
+      },
+      error: (error: HttpErrorResponse) => {
+        console.error('Regisztrációs hiba:', error);
 
-        // Laravel validációs hiba esetén
-        if (error.status === 422 && error.error?.errors) {
-          const backendErrors = error.error.errors;
+        const backendErrors = error.error?.errors as Record<string, string | string[]> | undefined;
+        if (error.status === 422 && backendErrors) {
+          const messages: string[] = [];
 
-          // Végigmegyünk a mezőkön és beállítjuk a hibát Angular oldalról is
-          Object.keys(backendErrors).forEach((field) => {
-            const control = this.registerForm.get(field);
-            if (control) {
-              control.setErrors({ backend: backendErrors[field][0] });
+          Object.entries(backendErrors).forEach(([field, fieldErrors]) => {
+            const fieldMessage = Array.isArray(fieldErrors) ? fieldErrors[0] : fieldErrors;
+            if (typeof fieldMessage === 'string') {
+              messages.push(fieldMessage);
+              const control = this.registerForm.get(field);
+              if (control) {
+                control.setErrors({ ...control.errors, backend: fieldMessage });
+                control.markAsTouched();
+              }
             }
           });
 
-          // Összegyűjtjük a hibaüzeneteket egyetlen stringbe
-          const allMessages = Object.values(backendErrors)
-            .flat()
-            .join('\n');
-
-          this.errorMessageFromBackend = allMessages;
-        } else if (error.error?.message) {
-          // Laravel más típusú hiba (pl. success: false)
+          this.errorMessageFromBackend = messages.length
+            ? messages.join('\n')
+            : 'Ellenőrizd a megadott adatokat, majd próbáld újra.';
+        } else if (error.status === 0) {
+          this.errorMessageFromBackend =
+            'Nem sikerült kapcsolódni a szerverhez. Ellenőrizd az internetkapcsolatot, majd próbáld újra.';
+        } else if (error.status >= 500) {
+          this.errorMessageFromBackend =
+            'Szerverhiba történt a regisztráció közben. Próbáld meg később újra.';
+        } else if (typeof error.error?.message === 'string' && error.error.message.trim()) {
           this.errorMessageFromBackend = error.error.message;
         } else {
-          // Egyéb hiba
-          this.errorMessageFromBackend = 'Ismeretlen hiba történt a regisztráció során.';
+          this.errorMessageFromBackend =
+            `Nem sikerült a regisztráció (hiba: ${error.status}). Ellenőrizd az adatokat, majd próbáld újra.`;
         }
-      }
 
-        });
+        this.showErrorCard = true;
       }
+    });
+  }
 
 }
