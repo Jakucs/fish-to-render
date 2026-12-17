@@ -1,0 +1,43 @@
+<main class="settings-page">
+  <section class="settings-card">
+    <h1>Jelszó megváltoztatása</h1>
+    <p>Add meg a jelenlegi jelszavadat, majd válassz egy új jelszót.</p>
+
+    <form (ngSubmit)="changePassword()" #passwordForm="ngForm">
+      <label for="currentPassword">Jelenlegi jelszó</label>
+      <input
+        id="currentPassword"
+        name="currentPassword"
+        type="password"
+        [(ngModel)]="currentPassword"
+        autocomplete="current-password"
+        required>
+
+      <label for="newPassword">Új jelszó</label>
+      <input
+        id="newPassword"
+        name="newPassword"
+        type="password"
+        [(ngModel)]="newPassword"
+        autocomplete="new-password"
+        minlength="8"
+        required>
+
+      <label for="passwordConfirmation">Új jelszó ismét</label>
+      <input
+        id="passwordConfirmation"
+        name="passwordConfirmation"
+        type="password"
+        [(ngModel)]="passwordConfirmation"
+        autocomplete="new-password"
+        required>
+
+      <p *ngIf="successMessage" class="alert-success" role="status">{{ successMessage }}</p>
+      <p *ngIf="errorMessage" class="alert-error" role="alert">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="passwordForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'Mentés…' : 'Jelszó mentése' }}
+      </button>
+    </form>
+  </section>
+</main>
