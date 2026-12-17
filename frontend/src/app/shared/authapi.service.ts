@@ -45,6 +45,18 @@ export class AuthapiService {
     return this.http.post(url, data);
   }
 
+  changePassword(currentPassword: string, password: string, passwordConfirmation: string) {
+    return this.http.put(
+      `${this.apiUrl}/change-password`,
+      {
+        current_password: currentPassword,
+        password,
+        password_confirmation: passwordConfirmation
+      },
+      { headers: this.makeHeader() }
+    );
+  }
+
     setEmail(email: string) {
     this.email = email;
   }
